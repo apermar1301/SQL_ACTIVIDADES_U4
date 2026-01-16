@@ -20,14 +20,16 @@ ALTER TABLE usuarios CHANGE nombre nombreCompleto VARCHAR(50) NOT NULL;
 ALTER TABLE usuarios MODIFY nombreCompleto VARCHAR(100) NOT NULL;
 
 -- 4️ Añadir restricción nueva (ya dni es PK, si quisieras UNIQUE sería redundante)
--- ALTER TABLE usuarios ADD CONSTRAINT uq_dni UNIQUE (dni); -- opcional
+-- ALTER TABLE usuarios ADD CONSTRAINT uq_dni UNIQUE (dni); 
+
+-- opcional
 -- 5️ Crear tabla relacionada
 CREATE TABLE
     direcciones (
-        id INT AUTO_INCREMENT,
+        ID INT AUTO_INCREMENT,
         direccion VARCHAR(100) NOT NULL,
-        PRIMARY KEY (id)
+        PRIMARY KEY (ID)
     );
 
 -- 6️ Añadir FK
-ALTER TABLE usuarios ADD CONSTRAINT fk_usuario_direccion FOREIGN KEY (idDireccion) REFERENCES direcciones (id) ON DELETE SET NULL;
+ALTER TABLE usuarios ADD CONSTRAINT fk_usuario_direccion FOREIGN KEY (idDireccion) REFERENCES direcciones (ID) ON DELETE SET NULL;

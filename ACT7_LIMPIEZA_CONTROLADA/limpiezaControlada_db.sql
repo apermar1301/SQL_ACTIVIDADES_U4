@@ -1,25 +1,29 @@
-create database limpiezaControlada_db;
-use limpiezaControlada_db;
+CREATE DATABASE limpiezaControlada_db;
 
-create table usuarios (
-    id INT auto_increment,
-    nombre VARCHAR(100) not null,
-    email VARCHAR(100) unique not null,
-    PRIMARY KEY (id)
-);
+USE limpiezaControlada_db;
 
+CREATE TABLE
+    usuarios (
+        ID INT AUTO_INCREMENT,
+        nombre VARCHAR(100) NOT NULL,
+        email VARCHAR(100) UNIQUE NOT NULL,
+        PRIMARY KEY (ID)
+    );
 
 -- Renombra una tabla.
-rename table usuarios to usuario;
+RENAME TABLE usuarios to usuario;
 
 -- Eliminar una columna.
-Alter table usuario drop column email;
+ALTER TABLE usuario
+DROP COLUMN email;
 
 -- Elimina una tabla intermedia.
-create table tablaIntermedia(id Int, Primary key (id));
+CREATE TABLE
+    tablaIntermedia (ID INT, PRIMARY KEY (ID));
 
-drop table tablaIntermedia;
+DROP TABLE tablaIntermedia;
 
 -- Elimina una base de datos de práctica
-Create database practica_db;
-drop database practica_db;
+CREATE DATABASE practica_db;
+
+DROP DATABASE practica_db;

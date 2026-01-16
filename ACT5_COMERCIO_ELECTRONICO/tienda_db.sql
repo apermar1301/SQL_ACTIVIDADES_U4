@@ -1,62 +1,62 @@
-Create database tienda_db;
+CREATE DATABASE tienda_db;
 
-use tienda_db;
+USE tienda_db;
 
-create table
+CREATE TABLE
     clientes (
-        id INT auto_increment,
-        email varchar(100) unique not null,
-        nombre varchar(50) not null,
-        fechaAlta Date not null Default (CURRENT_DATE),
-        -- key n rst
-        Primary key (id)
+        ID INT AUTO_INCREMENT,
+        email VARCHAR(100) UNIQUE NOT NULL,
+        nombre VARCHAR(50) NOT NULL,
+        fechaAlta DATE NOT NULL DEFAULT (CURRENT_DATE),
+        -- KEY n rst
+        PRIMARY KEY (ID)
     );
 
-create table
+CREATE TABLE
     direcciones (
-        id Int auto_increment,
-        idCliente Int not null,
-        calle varchar(100) not null,
-        ciudad varchar(50) not null,
-        cp Int not null,
-        -- key n rst
-        Primary key (id),
-        Foreign key (idCliente) references clientes (id) On delete cascade On update cascade
+        ID INT AUTO_INCREMENT,
+        idCliente INT NOT NULL,
+        calle VARCHAR(100) NOT NULL,
+        ciudad VARCHAR(50) NOT NULL,
+        cp INT NOT NULL,
+        -- KEY n rst
+        PRIMARY KEY (ID),
+        FOREIGN KEY (idCliente) REFERENCES clientes (ID) ON DELETE CASCADE ON UPDATE CASCADE
     );
 
-create table
+CREATE TABLE
     productos (
-        id Int auto_increment,
-        nombre varchar(100) not null,
-        precio DECIMAL(10, 2) not null Check (precio > 0),
-        stock INT not null Default 0 Check (stock >= 0),
-        -- key n rst
-        Primary key (id)
+        ID INT AUTO_INCREMENT,
+        nombre VARCHAR(100) NOT NULL,
+        precio DECIMAL(10, 2) NOT NULL CHECK (precio > 0),
+        stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
+        -- KEY n rst
+        PRIMARY KEY (ID)
     );
 
-create table
+CREATE TABLE
     pedidos (
-        id INT auto_increment,
-        idCliente Int not null,
-        idDireccion INT not null,
-        fechaPedido Date not null Default (CURRENT_DATE),
-        estado varchar(50) not null Check (
-            estado in ('PENDIENTE', 'ENVIADO', 'ENTREGADO', 'CANCELADO')
+        ID INT AUTO_INCREMENT,
+        idCliente INT NOT NULL,
+        idDireccion INT NOT NULL,
+        fechaPedido DATE NOT NULL DEFAULT (CURRENT_DATE),
+        estado VARCHAR(50) NOT NULL CHECK (
+            estado IN ('PENDIENTE', 'ENVIADO', 'ENTREGADO', 'CANCELADO')
         ),
-        -- key n rst
-        Primary key (id),
-        Foreign key (idCliente) references clientes (id) On delete cascade On update cascade,
-        Foreign key (idDireccion) references direcciones (id) On delete restrict
+        -- KEY n rst
+        PRIMARY KEY (ID),
+        FOREIGN KEY (idCliente) REFERENCES clientes (ID) ON DELETE CASCADE ON UPDATE CASCADE,
+        FOREIGN KEY (idDireccion) REFERENCES direcciones (ID) ON DELETE restrict
     );
 
-create table
+CREATE TABLE
     lineaPedido (
-        idPedido Int not null,
-        idProducto INT not null,
-        cantidad INT not null Check (cantidad > 0),
-        precioUnitario DECIMAL(10, 2) not null Check (precioUnitario > 0),
-        -- key n rst
-        Primary key (idPedido, idProducto),
-        Foreign key (idPedido) references pedidos (id) On delete cascade On update cascade,
-        Foreign key (idProducto) references productos (id) On delete restrict
+        idPedido INT NOT NULL,
+        idProducto INT NOT NULL,
+        cantidad INT NOT NULL CHECK (cantidad > 0),
+        precioUnitario DECIMAL(10, 2) NOT NULL CHECK (precioUnitario > 0),
+        -- KEY n rst
+        PRIMARY KEY (idPedido, idProducto),
+        FOREIGN KEY (idPedido) REFERENCES pedidos (ID) ON DELETE CASCADE ON UPDATE CASCADE,
+        FOREIGN KEY (idProducto) REFERENCES productos (ID) ON DELETE restrict
     );

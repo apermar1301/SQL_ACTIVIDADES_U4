@@ -1,34 +1,34 @@
-Create database hotel_db;
+CREATE DATABASE hotel_db;
 
-use hotel_db;
+USE hotel_db;
 
-create table
+CREATE TABLE
     clientes (
-        id INT auto_increment,
-        pasaporte varchar(9) unique not null,
-        nombre varchar(50) not null Default 'INVITADO',
-        -- key n rst
-        Primary key (id)
+        ID INT AUTO_INCREMENT,
+        pasaporte VARCHAR(9) UNIQUE NOT NULL,
+        nombre VARCHAR(50) NOT NULL DEFAULT 'INVITADO',
+        -- KEY n rst
+        PRIMARY KEY (ID)
     );
 
-Create table
+CREATE TABLE
     habitaciones (
-        id INT auto_increment,
-        numero INT unique not null,
-        piso INT not null,
-        precioNoche DECIMAL(8, 2) not null Check (precioNoche > 0),
-        -- key n rst
-        Primary key (id)
+        ID INT AUTO_INCREMENT,
+        numero INT UNIQUE NOT NULL,
+        piso INT NOT NULL,
+        precioNoche DECIMAL(8, 2) NOT NULL CHECK (precioNoche > 0),
+        -- KEY n rst
+        PRIMARY KEY (ID)
     );
 
-create table
+CREATE TABLE
     reservas (
-        idCliente INT not null,
-        idHabitacion INT not null,
-        fechaEntrada DATE not null Default (CURRENT_DATE),
-        noches INT not null Default 1 Check (noches > 0),
-        -- key n rst
-        Primary key (idCliente, idHabitacion, fechaEntrada),
-        Foreign key (idCliente) references clientes (id) On delete cascade On update cascade,
-        Foreign key (idHabitacion) references habitaciones (id) On delete cascade On update cascade
+        idCliente INT NOT NULL,
+        idHabitacion INT NOT NULL,
+        fechaEntrada DATE NOT NULL DEFAULT (CURRENT_DATE),
+        noches INT NOT NULL DEFAULT 1 CHECK (noches > 0),
+        -- KEY n rst
+        PRIMARY KEY (idCliente, idHabitacion, fechaEntrada),
+        FOREIGN KEY (idCliente) REFERENCES clientes (ID) ON DELETE CASCADE ON UPDATE CASCADE,
+        FOREIGN KEY (idHabitacion) REFERENCES habitaciones (ID) ON DELETE CASCADE ON UPDATE CASCADE
     );

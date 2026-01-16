@@ -1,19 +1,19 @@
-create database biblioteca_db;
+CREATE DATABASE biblioteca_db;
 
-Use biblioteca_db;
+USE biblioteca_db;
 
-CREATE table
+CREATE TABLE
     autores (
-        id INT,
-        nombre varchar(50),
-        nacionalidad varchar(50),
-        Primary Key (id)
+        ID INT,
+        nombre VARCHAR(50),
+        nacionalidad VARCHAR(50),
+        PRIMARY KEY (ID)
     );
 
-CREATE table
+CREATE TABLE
     libros (
-        id INT,
-        titulo varchar(100),
+        ID INT,
+        titulo VARCHAR(100),
         anio_publicacion DATE,
-        Primary Key (id) REFERENCES autores (id)
+        PRIMARY KEY (ID) REFERENCES autores (ID)
     );

@@ -1,25 +1,25 @@
-Create database rrhh_db;
+CREATE DATABASE rrhh_db;
 
-Use rrhh_db;
+USE rrhh_db;
 
-CREATE table
+CREATE TABLE
     departamento (
-        id INT auto_increment,
-        nombre varchar(50) not null,
-        ciudad varchar(50) not null,
-        -- key n rst
-        Primary Key (id)
+        ID INT AUTO_INCREMENT,
+        nombre VARCHAR(50) NOT NULL,
+        ciudad VARCHAR(50) NOT NULL,
+        -- KEY n rst
+        PRIMARY KEY (ID)
     );
 
-Create table
+CREATE TABLE
     empleado (
-        id INT auto_increment,
+        ID INT AUTO_INCREMENT,
         id_departamento INT,
-        dni varchar(9) unique not null,
-        nombre varchar(50) not null,
-        fechaNacimiento DATE not null,
-        sueldo DECIMAL(10, 2) not null,
-        -- key n rst
-        Primary key (id),
-        foreign key (id_departamento) references departamento (id) on delete set null
+        dni VARCHAR(9) UNIQUE NOT NULL,
+        nombre VARCHAR(50) NOT NULL,
+        fechaNacimiento DATE NOT NULL,
+        sueldo DECIMAL(10, 2) NOT NULL,
+        -- KEY n rst
+        PRIMARY KEY (ID),
+        FOREIGN KEY (id_departamento) REFERENCES departamento (ID) ON DELETE SET NULL
     );

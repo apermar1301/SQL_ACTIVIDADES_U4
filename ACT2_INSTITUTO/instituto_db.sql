@@ -1,18 +1,18 @@
-CREATE database instituto_db;
+CREATE DATABASE instituto_db;
 
-Use instituto_db;
+USE instituto_db;
 
-CREATE table
+CREATE TABLE
     aulas (
-        id INT,
-        nombre varchar(50),
+        ID INT,
+        nombre VARCHAR(50),
         planta INT,
-        Primary key (id)
+        PRIMARY KEY (ID)
     );
 
-CREATE table
+CREATE TABLE
     cursos (
-        id INT Primary key,
-        nombre varchar(50),
-        id_Aula INT REFERENCES aulas (id)
+        ID INT PRIMARY KEY,
+        nombre VARCHAR(50),
+        id_Aula INT REFERENCES aulas (ID)
     );
